@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Reto 30 · Valentina</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#E8617A;--cl:#FCE8EC;--mint:#4CAF8C;--ml:#E8F7F1;
+  --gold:#F5A623;--gl:#FEF5E7;--pur:#8B5CF6;--pl:#F0EBFF;
+  --blue:#3B82F6;--bl:#EFF6FF;
+  --dk:#1F2937;--md:#6B7280;--lt:#F9FAFB;--wh:#FFFFFF;--br:#E5E7EB;
+  --r:14px;--rs:10px;--sh:0 1px 8px rgba(0,0,0,.08);--shm:0 4px 20px rgba(0,0,0,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--lt);color:var(--dk);overflow-x:hidden;}
+body{padding-bottom:72px;}
+
+/* ── NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--wh);border-top:1px solid var(--br);display:flex;z-index:200;padding:6px 0 10px;box-shadow:0 -2px 12px rgba(0,0,0,.07);}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:4px 2px;font-family:'Inter',sans-serif;color:var(--md);font-size:9px;font-weight:600;transition:color .2s;}
+.nb.on{color:var(--coral);}
+.nb .ni{font-size:19px;line-height:1;}
+
+/* ── PAGES ── */
+.pg{display:none;}
+.pg.on{display:block;}
+
+/* ── HEADER ── */
+.ph{background:var(--wh);padding:18px 16px 12px;border-bottom:1px solid var(--br);position:sticky;top:0;z-index:100;}
+.ph h1{font-family:'Nunito',sans-serif;font-size:21px;font-weight:800;}
+.ph p{font-size:12px;color:var(--md);margin-top:2px;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#E8617A,#C0415A);padding:24px 16px 20px;color:#fff;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:rgba(255,255,255,.07);border-radius:50%;}
+.hero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:140px;height:140px;background:rgba(255,255,255,.05);border-radius:50%;}
+.hlbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:6px;}
+.ring-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;margin:6px 0 10px;}
+.ring{width:130px;height:130px;transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.18);stroke-width:9;}
+.ring-f{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:376;stroke-dashoffset:376;transition:stroke-dashoffset 1.2s ease;}
+.dnum{position:absolute;font-family:'Nunito',sans-serif;font-size:44px;font-weight:900;color:#fff;line-height:1;}
+.dsub{font-size:11px;opacity:.7;position:absolute;bottom:17px;}
+.wbadge{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:5px 14px;font-size:12px;font-weight:700;margin-top:4px;}
+.cbadge{display:inline-block;background:var(--gold);color:var(--dk);border-radius:10px;padding:2px 9px;font-size:10px;font-weight:700;margin-left:6px;}
+.ncbadge{display:inline-block;background:rgba(255,255,255,.22);border-radius:10px;padding:2px 9px;font-size:10px;font-weight:700;margin-left:6px;}
+
+/* ── DAY SELECTOR ── */
+.dsel{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--wh);border-bottom:1px solid var(--br);}
+.dnarr{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--br);background:var(--wh);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--dk);transition:all .15s;}
+.dnarr:hover{background:var(--coral);color:#fff;border-color:var(--coral);}
+.dnarr:disabled{opacity:.3;pointer-events:none;}
+.dlbl{font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;}
+
+/* ── SECTION ── */
+.sec{padding:14px 16px 0;}
+.stitle{font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+
+/* ── CARD ── */
+.card{background:var(--wh);border-radius:var(--r);padding:14px;box-shadow:var(--sh);margin-bottom:10px;}
+
+/* ── CHECKLIST ── */
+.ckl{display:flex;flex-direction:column;gap:7px;}
+.cki{background:var(--wh);border-radius:var(--rs);padding:11px 13px;display:flex;align-items:center;gap:11px;box-shadow:var(--sh);cursor:pointer;border:2px solid transparent;user-select:none;transition:all .18s;}
+.cki.on{border-color:var(--mint);background:var(--ml);}
+.ckbox{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--br);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s;}
+.cki.on .ckbox{background:var(--mint);border-color:var(--mint);}
+.ckm{display:none;color:#fff;font-size:11px;font-weight:900;}
+.cki.on .ckm{display:block;}
+.cklbl{font-size:12px;font-weight:500;flex:1;line-height:1.3;}
+.cki.on .cklbl{text-decoration:line-through;color:var(--md);}
+
+/* ── PROGRESS ── */
+.pbw{background:var(--br);border-radius:6px;height:7px;overflow:hidden;}
+.pbf{height:100%;background:linear-gradient(90deg,var(--mint),var(--coral));border-radius:6px;transition:width .5s ease;}
+.ptxt{display:flex;justify-content:space-between;font-size:11px;color:var(--md);margin-bottom:3px;}
+
+/* ── WATER ── */
+.wcs{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
+.wc{font-size:22px;cursor:pointer;opacity:.22;transition:opacity .15s;user-select:none;}
+.wc.on{opacity:1;}
+
+/* ── PILLS ── */
+.pr{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{background:var(--wh);border-radius:18px;padding:7px 12px;font-size:11px;font-weight:600;box-shadow:var(--sh);display:flex;align-items:center;gap:5px;cursor:pointer;border:2px solid transparent;transition:all .18s;}
+.pill.on{background:var(--ml);border-color:var(--mint);color:var(--mint);}
+
+/* ── REMINDER STRIP ── */
+.rst{border-radius:var(--rs);padding:10px 12px;display:flex;align-items:flex-start;gap:9px;margin-bottom:8px;border:1px solid;}
+.rst .ri{font-size:17px;flex-shrink:0;margin-top:1px;}
+.rst .rt{font-size:11px;font-weight:500;line-height:1.45;}
+
+/* ── MEAL SELECTOR ── */
+.mcard{background:var(--wh);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:10px;overflow:hidden;}
+.mhdr{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;border-bottom:1px solid var(--br);}
+.mico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.mt{font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;}
+.mst{font-size:11px;color:var(--md);}
+.mchev{margin-left:auto;color:var(--md);font-size:14px;transition:transform .2s;}
+.mcard.open .mchev{transform:rotate(180deg);}
+.mbody{display:none;padding:10px 14px;}
+.mcard.open .mbody{display:block;}
+.meal-opts{display:flex;flex-direction:column;gap:7px;}
+.meal-opt{background:var(--lt);border-radius:8px;padding:10px 12px;cursor:pointer;border:2px solid transparent;transition:all .18s;user-select:none;}
+.meal-opt.picked{background:var(--ml);border-color:var(--mint);}
+.meal-opt.picked-coral{background:var(--cl);border-color:var(--coral);}
+.mol{font-size:12px;font-weight:600;line-height:1.4;}
+.mos{font-size:10px;color:var(--md);margin-top:2px;}
+.mob{display:inline-block;border-radius:5px;padding:1px 6px;font-size:9px;font-weight:700;margin-top:3px;}
+.badge-carb{background:var(--gl);color:#8B6914;}
+.badge-prot{background:#FEE2E2;color:#DC2626;}
+.badge-fat{background:var(--ml);color:#166534;}
+
+/* ── FOOD LOG ── */
+.fle{background:var(--wh);border-radius:var(--rs);padding:11px 13px;box-shadow:var(--sh);margin-bottom:7px;border-left:3px solid var(--coral);}
+.flr{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.fln{font-size:12px;font-weight:600;flex:1;}
+.flk{font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;color:var(--coral);white-space:nowrap;}
+.flm{font-size:10px;color:var(--md);margin-top:2px;}
+.fldel{background:none;border:none;cursor:pointer;color:var(--md);font-size:15px;padding:2px 5px;}
+.fldel:hover{color:#DC2626;}
+.fi{width:100%;border:1.5px solid var(--br);border-radius:8px;padding:8px 11px;font-size:12px;font-family:'Inter',sans-serif;color:var(--dk);outline:none;transition:border-color .2s;margin-bottom:7px;}
+.fi:focus{border-color:var(--coral);}
+.fsel{width:100%;border:1.5px solid var(--br);border-radius:8px;padding:8px 11px;font-size:12px;font-family:'Inter',sans-serif;background:var(--wh);color:var(--dk);outline:none;margin-bottom:7px;}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+
+/* ── KCAL TOTAL ── */
+.ktotal{background:linear-gradient(135deg,var(--coral),#C0415A);color:#fff;border-radius:var(--r);padding:14px;text-align:center;margin-bottom:10px;}
+.knum{font-family:'Nunito',sans-serif;font-size:42px;font-weight:900;line-height:1;}
+.klbl{font-size:12px;opacity:.85;margin-top:2px;}
+.macrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
+.macbox{background:var(--wh);border-radius:var(--rs);padding:10px 6px;box-shadow:var(--sh);text-align:center;}
+.macn{font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;}
+.macl{font-size:9px;color:var(--md);margin-top:2px;}
+
+/* ── WORKOUT ── */
+.wcard{background:var(--wh);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:10px;}
+.wh{padding:14px;display:flex;align-items:center;gap:11px;cursor:pointer;}
+.wi{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.wt{font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;}
+.ws{font-size:11px;color:var(--md);}
+.wchev{margin-left:auto;color:var(--md);font-size:13px;transition:transform .2s;}
+.wcard.open .wchev{transform:rotate(180deg);}
+.wb{display:none;padding:0 14px 14px;border-top:1px solid var(--br);}
+.wcard.open .wb{display:block;}
+.exl{list-style:none;margin-top:9px;}
+.exl li{padding:7px 0;border-bottom:1px solid var(--br);font-size:12px;display:flex;gap:7px;align-items:flex-start;}
+.exl li:last-child{border-bottom:none;}
+.edot{width:5px;height:5px;border-radius:50%;background:var(--coral);margin-top:5px;flex-shrink:0;}
+.sbdg{background:var(--pl);color:var(--pur);border-radius:5px;padding:1px 6px;font-size:9px;font-weight:700;margin-left:auto;flex-shrink:0;}
+
+/* ── STATS ── */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.sc{background:var(--wh);border-radius:var(--r);padding:14px;box-shadow:var(--sh);text-align:center;}
+.sn{font-family:'Nunito',sans-serif;font-size:30px;font-weight:900;line-height:1;}
+.sl{font-size:11px;color:var(--md);margin-top:3px;}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:4px;}
+.cd{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:var(--br);color:var(--md);cursor:pointer;transition:all .12s;}
+.cd.today{border:2px solid var(--coral);background:var(--cl);color:var(--coral);}
+.cd.done{background:var(--mint);color:#fff;}
+.cd.partial{background:var(--gold);color:#fff;}
+.cd.future{opacity:.35;cursor:default;}
+
+/* ── WEIGHT ── */
+.wle{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--br);font-size:12px;}
+.wle:last-child{border-bottom:none;}
+
+/* ── JUICE ── */
+.jtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;}
+.jtab{background:rgba(76,175,140,.13);border:1.5px solid rgba(76,175,140,.28);border-radius:18px;padding:5px 13px;font-size:11px;font-weight:700;color:var(--mint);cursor:pointer;transition:all .2s;}
+.jtab.on{background:var(--mint);color:#fff;border-color:var(--mint);}
+.jc{display:none;}
+.jc.on{display:block;}
+.jrow{display:flex;align-items:flex-start;gap:7px;padding:5px 0;border-bottom:1px solid rgba(76,175,140,.18);font-size:12px;}
+.jrow:last-child{border-bottom:none;}
+.jdot{color:var(--mint);font-size:14px;margin-top:1px;}
+
+/* ── NOTES ── */
+.nta{width:100%;border:1.5px solid var(--br);border-radius:8px;padding:9px 11px;font-size:12px;font-family:'Inter',sans-serif;color:var(--dk);resize:vertical;min-height:75px;outline:none;}
+.nta:focus{border-color:var(--coral);}
+
+/* ── SAVE BTN ── */
+.savebtn{width:100%;background:linear-gradient(135deg,var(--coral),#C0415A);color:#fff;border:none;border-radius:var(--r);padding:14px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(232,97,122,.38);transition:all .2s;margin-top:8px;}
+.savebtn:active{transform:scale(.98);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--dk);color:#fff;padding:9px 18px;border-radius:18px;font-size:12px;font-weight:600;opacity:0;transition:all .28s;z-index:300;white-space:nowrap;pointer-events:none;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── CONFIG ── */
+.cfi{width:100%;border:1.5px solid var(--br);border-radius:8px;padding:8px 11px;font-size:12px;font-family:'Inter',sans-serif;color:var(--dk);outline:none;margin-bottom:7px;}
+.cfi:focus{border-color:var(--coral);}
+.code-block{background:#1E1E2E;border-radius:8px;padding:10px;font-size:10px;color:#A8E6CF;font-family:monospace;line-height:1.7;overflow-x:auto;margin-bottom:10px;white-space:pre;}
+.sp{height:18px;}
+a{color:var(--coral);}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- ======= HOY ======= -->
+<div class="pg on" id="pg-hoy">
+  <div class="hero">
+    <div class="hlbl">Reto Isa × Dori · Valentina 💜</div>
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 130 130">
+        <circle class="ring-bg" cx="65" cy="65" r="58"/>
+        <circle class="ring-f" id="ringF" cx="65" cy="65" r="58"/>
+      </svg>
+      <div class="dnum" id="hDay">1</div>
+      <div class="dsub">de 30</div>
+    </div>
+    <div id="hWork" class="wbadge">🍑 Glúteos y Femorales</div><br>
+    <span id="hCarb" class="cbadge">🌽 Con carbos hoy</span>
+  </div>
+
+  <div class="dsel">
+    <button class="dnarr" id="prev" onclick="go(-1)">←</button>
+    <span class="dlbl" id="dLbl">Día 1</span>
+    <button class="dnarr" id="next" onclick="go(1)">→</button>
+  </div>
+
+  <div class="sec">
+    <div class="rst" style="background:var(--gl);border-color:#F5D88B">
+      <div class="ri">🍋</div>
+      <div class="rt" style="color:#8B6914"><strong>Al despertar:</strong> Agua con limón o tapita de vinagre de manzana en vaso de agua temperatura ambiente</div>
+    </div>
+    <div class="rst" style="background:var(--ml);border-color:#9FD9BF">
+      <div class="ri">🥬</div>
+      <div class="rt" style="color:#1A6B4A"><strong>Antes del desayuno:</strong> Jugo verde en ayunas para romper el ayuno · No cueles</div>
+    </div>
+    <div class="rst" style="background:var(--cl);border-color:#F5A0B5">
+      <div class="ri">🍵</div>
+      <div class="rt" style="color:#8B2A40"><strong>Tés del día:</strong> Diente de León después desayuno · Canela con clavos después comida · <em>No juntos</em></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">⚡ No negociables del día</div>
+    <div id="ckl" class="ckl"></div>
+  </div>
+
+  <div class="sec">
+    <div class="card">
+      <div class="stitle" style="margin-bottom:4px">💧 Agua del día <span style="font-size:10px;color:var(--md);font-weight:500">— Meta 8 vasos (~2.5L)</span></div>
+      <div class="wcs" id="wcs"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">💊 Suplementos</div>
+    <div class="pr" id="supls"></div>
+  </div>
+
+  <div class="sec">
+    <div class="card">
+      <div class="ptxt"><span id="plbl">0 de 17 hábitos</span><span id="ppct">0%</span></div>
+      <div class="pbw"><div class="pbf" id="pbar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">📝 Notas del día</div>
+    <div class="card" style="padding-bottom:10px">
+      <textarea class="nta" id="dnotes" placeholder="¿Cómo te sentiste? ¿Algo que quieras recordar..."></textarea>
+    </div>
+  </div>
+
+  <div class="sec">
+    <button class="savebtn" onclick="saveDay()">✨ Guardar día</button>
+  </div>
+  <div class="sp"></div>
+</div>
+
+<!-- ======= COMIDAS ======= -->
+<div class="pg" id="pg-comidas">
+  <div class="ph"><h1>🥗 ¿Qué como hoy?</h1><p id="cDayLbl">Día 1</p></div>
+
+  <div class="sec" style="margin-top:14px">
+    <div class="rst" style="background:var(--gl);border-color:#F5D88B">
+      <div class="ri">☀️</div>
+      <div class="rt" style="color:#8B6914"><strong>Regla de oro:</strong> En días de glúteos/total body → <strong>carbo en el almuerzo</strong>. Días de tren superior, cardio, abs, descanso → <strong>sin carbo</strong> (excepción Val: 2 tortillas maíz-nopal para proteger hormonas con lipedema)</div>
+    </div>
+  </div>
+
+  <!-- JUGOS -->
+  <div class="sec">
+    <div class="stitle">🥬 Jugo verde en ayunas</div>
+    <div class="card" style="background:linear-gradient(135deg,var(--ml),#D4EFE4);border:1px solid #9FD9BF">
+      <div class="jtabs">
+        <div class="jtab on" onclick="jswitch('apio',this)">🌿 Apio</div>
+        <div class="jtab" onclick="jswitch('pepino',this)">🥒 Pepino</div>
+        <div class="jtab" onclick="jswitch('espin',this)">🍃 Espinaca</div>
+      </div>
+      <div class="jc on" id="j-apio">
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;margin-bottom:7px">Jugo de Apio</div>
+        <div class="jrow"><span class="jdot">•</span><span>2-3 ramitas de apio</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>¼ manzana verde</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>Jengibre rayado al gusto</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>Jugo de limón al gusto</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>Pedacito de cilantro</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>Aloe Vera (opcional)</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>Agua al gusto · Licuar <strong>sin colar</strong></span></div>
+      </div>
+      <div class="jc" id="j-pepino">
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;margin-bottom:7px">Jugo de Pepino</div>
+        <div class="jrow"><span class="jdot">•</span><span>½ pepino rebanado</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>2 ramas de apio</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>1 limón (su jugo)</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>¼ manzana verde</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>Trocito de jengibre</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>Pedacito de cilantro</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>1 vaso de agua · Licuar <strong>sin colar</strong></span></div>
+      </div>
+      <div class="jc" id="j-espin">
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;margin-bottom:7px">Jugo de Espinaca</div>
+        <div style="font-size:10px;background:var(--gl);border-radius:6px;padding:4px 8px;margin-bottom:7px;color:#8B6914;font-weight:700">⚠️ Máx 2 veces por semana</div>
+        <div class="jrow"><span class="jdot">•</span><span>1 puñado grande de espinacas crudas</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>1 limón (su jugo)</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>Jengibre rayado</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>¼ manzana verde</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>Pedacito de cilantro</span></div>
+        <div class="jrow"><span class="jdot">•</span><span>1 vaso de agua · Licuar sin colar</span></div>
+      </div>
+      <div style="font-size:10px;color:#2D7A5F;margin-top:7px">💡 Puedes añadir menta o hierbabuena · Endulzar con Stevia si gustas</div>
+    </div>
+  </div>
+
+  <div class="sec" id="mealCards"></div>
+  <div class="sp"></div>
+</div>
+
+<!-- ======= REGISTRO ======= -->
+<div class="pg" id="pg-reg">
+  <div class="ph"><h1>📊 Registro nutricional</h1><p id="rDayLbl">Día 1</p></div>
+
+  <div class="sec" style="margin-top:14px">
+    <div class="ktotal">
+      <div class="knum" id="tkc">0</div>
+      <div class="klbl">kcal totales del día</div>
+    </div>
+    <div class="macrow">
+      <div class="macbox"><div class="macn" style="color:#DC2626" id="tp">0g</div><div class="macl">Proteína</div></div>
+      <div class="macbox"><div class="macn" style="color:#B45309" id="tc">0g</div><div class="macl">Carbos</div></div>
+      <div class="macbox"><div class="macn" style="color:#166534" id="tf">0g</div><div class="macl">Grasas</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">➕ Agregar lo que comí</div>
+    <div class="card">
+      <input class="fi" id="fn" placeholder="¿Qué comiste? Ej: Pollo BBL con brócoli"/>
+      <select class="fsel" id="fm">
+        <option value="desayuno">🌅 Desayuno</option>
+        <option value="colacion">🍎 Colación</option>
+        <option value="comida">🌿 Comida</option>
+        <option value="cena">🌙 Cena</option>
+        <option value="extra">⭐ Extra/Snack</option>
+      </select>
+      <div class="frow2" style="margin-bottom:7px">
+        <input class="fi" id="fk" type="number" placeholder="kcal*" min="0" style="margin-bottom:0"/>
+        <input class="fi" id="fp" type="number" placeholder="Proteína g" min="0" style="margin-bottom:0"/>
+      </div>
+      <div class="frow2" style="margin-bottom:7px">
+        <input class="fi" id="fca" type="number" placeholder="Carbos g" min="0" style="margin-bottom:0"/>
+        <input class="fi" id="ffa" type="number" placeholder="Grasa g" min="0" style="margin-bottom:0"/>
+      </div>
+      <div style="font-size:10px;color:var(--md);margin-bottom:8px">* kcal obligatorio · macros opcionales</div>
+      <button onclick="addFood()" style="background:var(--coral);color:#fff;border:none;border-radius:8px;padding:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;width:100%">+ Agregar al registro</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">🍽️ Lo que comí hoy</div>
+    <div id="flog"></div>
+    <div id="fempty" style="text-align:center;color:var(--md);font-size:12px;padding:16px">Aún sin registros · ¡Empieza a anotar! 🥗</div>
+  </div>
+
+  <!-- PESO VIERNES -->
+  <div id="wSecFri" style="display:none">
+    <div class="sec">
+      <div class="stitle">⚖️ Pesaje del viernes</div>
+      <div class="card">
+        <div style="font-size:12px;color:var(--md);margin-bottom:9px">Hoy es viernes · Anota tu peso en ayunas 🌅</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input class="fi" id="wi" type="number" step="0.1" placeholder="72.5" style="margin-bottom:0;flex:1"/>
+          <span style="font-size:13px;font-weight:600">kg</span>
+          <button onclick="saveW()" style="background:var(--coral);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer">Guardar</button>
+        </div>
+        <div id="wdisp" style="font-family:'Nunito',sans-serif;font-size:36px;font-weight:900;color:var(--coral);text-align:center;margin-top:8px;display:none"></div>
+        <div id="wchng" style="font-size:12px;text-align:center;color:var(--md)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <button class="savebtn" onclick="saveReg()">💾 Guardar registro</button>
+  </div>
+  <div class="sp"></div>
+</div>
+
+<!-- ======= ENTRENO ======= -->
+<div class="pg" id="pg-entreno">
+  <div class="ph"><h1>💪 Entrenamiento</h1><p id="eDayLbl">Día 1</p></div>
+
+  <div class="sec" style="margin-top:14px">
+    <div class="rst" style="background:var(--gl);border-color:#F5D88B">
+      <div class="ri">🥊</div>
+      <div class="rt" style="color:#8B6914">
+        <strong>Cardio extra semanal:</strong> 1 día/semana HIIT 15-25 min — burpees, jumping jacks, saltar soga, subir escaleras, trotar. O 25 min caminadora/bicicleta. FitPass: indoor cycling o pilates (ideal para lipedema 🌸)
+      </div>
+    </div>
+    <div class="rst" style="background:var(--bl);border-color:#BFDBFE">
+      <div class="ri">⚡</div>
+      <div class="rt" style="color:#1E40AF">
+        <strong>Antes de entrenar:</strong> Come algo ligero si entrenas de mañana — 1 huevo hervido o ½ porción de fruta. <strong>No entrenes en ayunas total.</strong> Post-entreno: batido de proteína o comida completa.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="workoutCards"></div>
+  <div class="sp"></div>
+</div>
+
+<!-- ======= PROGRESO ======= -->
+<div class="pg" id="pg-stats">
+  <div class="ph"><h1>📈 Mi Progreso</h1><p>30 días de transformación 💜</p></div>
+  <div class="sec" style="margin-top:14px">
+    <div class="sgrid">
+      <div class="sc"><div class="sn" style="color:var(--coral)" id="sd">1</div><div class="sl">Día actual</div></div>
+      <div class="sc"><div class="sn" style="color:var(--mint)" id="ss">0</div><div class="sl">Racha 🔥</div></div>
+      <div class="sc"><div class="sn" style="color:var(--gold)" id="sc2">0</div><div class="sl">Días completos ✅</div></div>
+      <div class="sc"><div class="sn" style="color:var(--pur)" id="sa">0%</div><div class="sl">Adherencia</div></div>
+    </div>
+    <div class="sc card" style="margin-bottom:10px;display:block">
+      <div class="sl">Promedio kcal/día</div>
+      <div class="sn" style="color:var(--dk);font-size:26px;margin-top:4px" id="sk">—</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">📅 Calendario del reto</div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:7px;text-align:center">
+        <div style="font-size:9px;color:var(--md);font-weight:700">L</div><div style="font-size:9px;color:var(--md);font-weight:700">M</div><div style="font-size:9px;color:var(--md);font-weight:700">X</div><div style="font-size:9px;color:var(--md);font-weight:700">J</div><div style="font-size:9px;color:var(--md);font-weight:700">V</div><div style="font-size:9px;color:var(--md);font-weight:700">S</div><div style="font-size:9px;color:var(--md);font-weight:700">D</div>
+      </div>
+      <div class="calgrid" id="calG"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">⚖️ Evolución de peso</div>
+    <div class="card" id="wEvo"></div>
+  </div>
+
+  <div class="sec">
+    <div class="card" style="display:flex;gap:12px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px"><div style="width:14px;height:14px;border-radius:3px;background:var(--mint)"></div>Completo ≥80%</div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px"><div style="width:14px;height:14px;border-radius:3px;background:var(--gold)"></div>Parcial</div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px"><div style="width:14px;height:14px;border-radius:3px;border:2px solid var(--coral)"></div>Hoy</div>
+    </div>
+  </div>
+  <div class="sp"></div>
+</div>
+
+<!-- ======= CONFIG ======= -->
+<div class="pg" id="pg-cfg">
+  <div class="ph"><h1>⚙️ Configuración</h1><p>Fecha de inicio y Supabase</p></div>
+  <div class="sec" style="margin-top:14px">
+
+    <div class="card">
+      <div class="stitle">📅 Fecha de inicio del reto</div>
+      <input type="date" id="sdi" style="width:100%;border:1.5px solid var(--br);border-radius:8px;padding:8px 11px;font-size:12px;font-family:'Inter',sans-serif;margin-bottom:7px" onchange="setSD(this.value)"/>
+      <div style="font-size:11px;color:var(--md)" id="sdDisp">No configurada aún</div>
+    </div>
+
+    <div class="card">
+      <div class="stitle">🔗 Conectar Supabase</div>
+      <div style="font-size:11px;color:var(--md);margin-bottom:10px;line-height:1.5">Guardar todo en la nube: checklists, comidas, kcal, peso, notas. Accesible desde cualquier dispositivo.</div>
+
+      <div style="font-size:11px;font-weight:700;color:var(--dk);margin-bottom:5px">Paso 1 — Crea cuenta en <a href="https://supabase.com" target="_blank">supabase.com</a> (gratis)</div>
+      <div style="font-size:11px;font-weight:700;color:var(--dk);margin-bottom:5px">Paso 2 — Crea proyecto → elige región US East o similar</div>
+      <div style="font-size:11px;font-weight:700;color:var(--dk);margin-bottom:5px">Paso 3 — Ve a <strong>Settings → API</strong> → copia Project URL y anon key</div>
+      <div style="font-size:11px;font-weight:700;color:var(--dk);margin-bottom:6px">Paso 4 — En <strong>SQL Editor</strong> ejecuta este comando:</div>
+      <div class="code-block">CREATE TABLE reto30 (
+  id SERIAL PRIMARY KEY,
+  day INTEGER UNIQUE NOT NULL,
+  checks JSONB DEFAULT '{}',
+  water INTEGER DEFAULT 0,
+  supls JSONB DEFAULT '{}',
+  food_log JSONB DEFAULT '[]',
+  picked_meals JSONB DEFAULT '{}',
+  notes TEXT DEFAULT '',
+  weight DECIMAL(5,2),
+  total_kcal INTEGER DEFAULT 0,
+  status TEXT DEFAULT 'empty',
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+ALTER TABLE reto30 ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "open" ON reto30
+  FOR ALL USING (true) WITH CHECK (true);</div>
+      <div style="font-size:11px;font-weight:700;color:var(--dk);margin-bottom:6px">Paso 5 — Pega aquí tus credenciales:</div>
+      <input class="cfi" id="sbU" placeholder="https://xxxx.supabase.co"/>
+      <input class="cfi" id="sbK" placeholder="eyJhbGci... (anon public key)"/>
+      <button onclick="saveSB()" style="background:var(--coral);color:#fff;border:none;border-radius:8px;padding:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;width:100%">✅ Guardar y probar conexión</button>
+      <div id="sbSt" style="font-size:11px;text-align:center;margin-top:8px;color:var(--md)"></div>
+    </div>
+
+    <div class="card">
+      <div class="stitle" style="color:#DC2626">⚠️ Reiniciar reto</div>
+      <button onclick="resetAll()" style="background:#FEE2E2;color:#DC2626;border:none;border-radius:8px;padding:10px;font-size:12px;font-weight:700;cursor:pointer;width:100%">🗑️ Borrar todo el progreso</button>
+    </div>
+  </div>
+  <div class="sp"></div>
+</div>
+
+<!-- NAV -->
+<nav class="bnav">
+  <button class="nb on" id="n-hoy" onclick="SP('hoy')"><span class="ni">🌟</span><span>Hoy</span></button>
+  <button class="nb" id="n-comidas" onclick="SP('comidas')"><span class="ni">🥗</span><span>Comidas</span></button>
+  <button class="nb" id="n-reg" onclick="SP('reg')"><span class="ni">📊</span><span>Registro</span></button>
+  <button class="nb" id="n-entreno" onclick="SP('entreno')"><span class="ni">💪</span><span>Entreno</span></button>
+  <button class="nb" id="n-stats" onclick="SP('stats')"><span class="ni">📈</span><span>Progreso</span></button>
+  <button class="nb" id="n-cfg" onclick="SP('cfg')"><span class="ni">⚙️</span><span>Config</span></button>
+</nav>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA — Del manual completo
+// ═══════════════════════════════════════════
+
+const WDAYS = [
+  {t:'gluteos', l:'Glúteos y Femorales', e:'🍑', carbs:true},
+  {t:'superior', l:'Tren Superior', e:'💪', carbs:false},
+  {t:'cardio', l:'Cardio', e:'🏃‍♀️', carbs:false},
+  {t:'gluteos2', l:'Glúteos', e:'🍑', carbs:true},
+  {t:'abs', l:'Abdomen (Abs)', e:'🔥', carbs:false},
+  {t:'totalbody', l:'Total Body', e:'⚡', carbs:true},
+  {t:'descanso', l:'Descanso', e:'😴', carbs:false},
+];
+
+// No negociables — elegidos por Valentina
+const CKS = [
+  {id:'vinagre',e:'🍎',l:'Vinagre de manzana en ayunas (o agua con limón)'},
+  {id:'entreno',e:'🏋️‍♀️',l:'Entrenamiento completado'},
+  {id:'proteina',e:'🥩',l:'Proteína en todas mis comidas (25-30g c/u)'},
+  {id:'te_diente',e:'🌼',l:'Té diente de León después del desayuno'},
+  {id:'te_canela',e:'🍵',l:'Té de canela con clavos después de la comida'},
+  {id:'agua',e:'💧',l:'Tomé mis 2.5L de agua'},
+  {id:'supls',e:'💊',l:'Me tomé todos mis suplementos del día'},
+  {id:'magnesio',e:'🫧',l:'Magnesio 400mg a las 9pm'},
+  {id:'sol',e:'☀️',l:'Tomé sol 10 minutos'},
+  {id:'sueno',e:'😴',l:'Dormí antes de las 11pm'},
+];
+
+const SUPLS = [
+  {id:'vitD',e:'☀️',l:'Vit D 5,000 UI',t:'Desayuno'},
+  {id:'omega3',e:'🐟',l:'Omega-3 2g',t:'Al terminar comida'},
+  {id:'probio',e:'🦠',l:'Probióticos 60B',t:'Antes de dormir'},
+  {id:'mag',e:'💊',l:'Magnesio 400mg',t:'9pm'},
+];
+
+// Menús del reto por tipo de día — semana con carbs (pre-periodo) y sin carbs
+// Usamos las opciones REALES del manual
+const MENU = {
+  gluteos:{
+    breakfast:[
+      {l:'Torta de huevo con carne molida',s:'4 huevos + ½lb carne molida + pimentones · receta pág 85',b:'prot'},
+      {l:'Huevos revueltos con cebolla, bacon y tomate',s:'3 huevos + 2 tiras bacon + tomate · receta pág 92',b:'prot'},
+      {l:'Muffins de huevo y brócoli',s:'6 muffins · 2tz brócoli + 4 huevos + cottage + harina coco · receta pág 79',b:'prot'},
+      {l:'Dos huevos fritos con aguacate',s:'2 huevos + ¼ aguacate + tomate · simple y rápido',b:'fat'},
+    ],
+    lunch:[
+      {l:'Camote relleno con atún 🌽',s:'1 camote (70g) + 1 lata atún + mayonesa aguacate + cebolla · receta pág 87',b:'carb'},
+      {l:'Carne molida con papas aplastadas 🌽',s:'300g carne molida + 3 papines (70g) al AirFryer · receta pág 89',b:'carb'},
+      {l:'Pollo BBL y porción de aguacate 🌽',s:'1kg pechuga + mayonesa aguacate + especias al AirFryer + carbo 70g · receta pág 75',b:'carb'},
+      {l:'Camote al horno con pollo desmechado 🌽',s:'1 camote (70g) + 80g pollo + mayo aguacate · receta pág 90',b:'carb'},
+    ],
+    snack:[
+      {l:'Batido de proteína vegetal',s:'Birdman/Habits + leche coco sin azúcar + fresas · máx 3/semana',b:'prot'},
+      {l:'Proteína animal directa',s:'Pollo, carne molida, atún o pavo si no tomas batido',b:'prot'},
+    ],
+    dinner:[
+      {l:'Pollo, brócoli y espinacas',s:'200g pechuga + 2tz brócoli + espinacas + ajo · receta pág 81',b:'prot'},
+      {l:'Salmón al horno con vegetales',s:'150g salmón + brócoli + zanahoria + calabacín · receta pág 91',b:'fat'},
+      {l:'Ensalada de atún',s:'2 latas atún + ½ aguacate + cebolla morada + mayo aguacate · receta pág 88',b:'fat'},
+      {l:'Pechuga a la plancha + vegetales salteados',s:'200g pechuga + brócoli + pimentón + zanahoria · receta pág 93',b:'prot'},
+    ],
+  },
+  superior:{
+    breakfast:[
+      {l:'Huevos "Ale"',s:'4 huevos + bacon + tomate + cebolla + proteína a elegir · receta pág 80',b:'prot'},
+      {l:'Omelette con bacon/pavo',s:'3 huevos + tomate + hongos + cebolla + bacon o pavo',b:'prot'},
+      {l:'Pancake keto + 2 huevos',s:'Harina almendra + queso crema + 4 huevos · receta pág 83',b:'fat'},
+      {l:'Torta de huevo con espinaca y pavo',s:'3 huevos + espinaca + tomate + pechuga pavo · receta pág 90',b:'prot'},
+    ],
+    lunch:[
+      {l:'Pavo molido con aguacate y espárragos',s:'150g pavo + ½ aguacate + 6-8 espárragos · SIN carbo · receta pág 93',b:'prot'},
+      {l:'Carne molida con vegetales y aguacate',s:'120g carne + pimiento + calabacín + ¼ aguacate · SIN carbo · receta pág 92',b:'prot'},
+      {l:'Ensalada de atún + tortillas maíz-nopal*',s:'2 latas atún + aguacate + *2 tortillas (excepción Val para lipedema)',b:'fat'},
+      {l:'Hamburguesa sin pan',s:'½kg carne molida + lechuga + tomate + aguacate + mayo · receta pág 84',b:'prot'},
+    ],
+    snack:[
+      {l:'Batido de proteína vegetal',s:'Con agua o leche coco + fresas · post-entreno · máx 3/sem',b:'prot'},
+      {l:'Proteína animal directa',s:'Pollo, atún, pavo si no tomas batido',b:'prot'},
+    ],
+    dinner:[
+      {l:'Bistec picado con brócoli, cebolla y pimentón',s:'200g bistec + brócoli + pimentones + nutritional yeast · receta pág 94',b:'prot'},
+      {l:'Salmon con ajo/cebolla + ensalada verde',s:'150g salmón al AirFryer + ensalada base espinacas',b:'fat'},
+      {l:'Pechuga plancha + vegetales salteados',s:'200g pechuga + brócoli + zanahoria + calabacín · receta pág 93',b:'prot'},
+      {l:'Pizza de pollo (opción fin de semana)',s:'Base de pollo procesado + mozzarella + hongos + cebolla · receta pág 95',b:'prot'},
+    ],
+  },
+  cardio:{
+    breakfast:[
+      {l:'Torta de huevo con espinaca y pavo',s:'3 huevos + espinaca + tomate + pechuga pavo · receta pág 90',b:'prot'},
+      {l:'Pancake keto + 2 huevos',s:'Harina almendra + queso crema · receta pág 83 · comer POST-cardio',b:'fat'},
+      {l:'Huevos revueltos con cebolla y bacon',s:'3 huevos + bacon + tomate · receta pág 92',b:'prot'},
+    ],
+    lunch:[
+      {l:'Ensalada de atún + tortillas maíz-nopal*',s:'2 latas atún + aguacate + mayo · *excepción Val lipedema · receta pág 88',b:'fat'},
+      {l:'Carne molida con vegetales y aguacate',s:'120g carne + pimiento + calabacín + ¼ aguacate · sin carbo',b:'prot'},
+    ],
+    snack:[
+      {l:'Batido de proteína vegetal',s:'Con agua o leche coco + fresas · máx 3/sem',b:'prot'},
+      {l:'Proteína animal directa',s:'Pollo, atún, pavo',b:'prot'},
+    ],
+    dinner:[
+      {l:'Salmón al horno + vegetales salteados',s:'150g salmón + brócoli + zanahoria + calabacín · receta pág 91',b:'fat'},
+      {l:'Pollo BBL con vegetales variados',s:'Pollo en trozos al AirFryer + vegetales salteados · receta pág 75',b:'prot'},
+      {l:'Pechuga plancha + vegetales',s:'200g pechuga + ensalada base espinacas',b:'prot'},
+    ],
+  },
+  gluteos2:{
+    breakfast:[
+      {l:'Muffins de brócoli con huevo',s:'2tz brócoli + 4 huevos + cottage + harina coco · receta pág 79',b:'prot'},
+      {l:'Dos huevos fritos con aguacate',s:'2 huevos + ¼ aguacate + tomate',b:'fat'},
+      {l:'Huevos "Ale"',s:'4 huevos + bacon + tomate + cebolla · receta pág 80',b:'prot'},
+    ],
+    lunch:[
+      {l:'Hamburguesa sin pan 🌽',s:'½kg carne + lechuga + tomate + aguacate · añade carbo 70g · receta pág 84',b:'carb'},
+      {l:'Carne molida con papas aplastadas 🌽',s:'300g carne + 3 papines (70g) al AirFryer · receta pág 89',b:'carb'},
+      {l:'Pollo BBL + porción aguacate 🌽',s:'Pollo al AirFryer + ½ aguacate + carbo 70g camote/yuca · receta pág 75',b:'carb'},
+    ],
+    snack:[
+      {l:'Batido de proteína vegetal',s:'Post-entreno · con leche coco + fresas · máx 3/sem',b:'prot'},
+      {l:'Proteína animal directa',s:'Pollo, atún, pavo, carne molida',b:'prot'},
+    ],
+    dinner:[
+      {l:'Ensalada de atún con aguacate',s:'2 latas atún + ½ aguacate + cebolla + mayo aguacate · receta pág 88',b:'fat'},
+      {l:'Camarones al ajillo con fideos low carb',s:'150g camarones + ajo + fideos zucchini o Miracle Noodle · receta pág 94',b:'prot'},
+      {l:'Pechuga plancha + vegetales salteados',s:'200g pechuga + brócoli + zanahoria + calabacín',b:'prot'},
+    ],
+  },
+  abs:{
+    breakfast:[
+      {l:'Pancake keto + 2 huevos',s:'Harina almendra + queso crema + huevos · receta pág 83',b:'fat'},
+      {l:'Pavo molido + tortilla keto',s:'250g pavo + 2 tortillas keto de harina yuca · receta pág 89',b:'prot'},
+      {l:'Torta de huevo con espinaca y pavo',s:'3 huevos + espinaca + tomate + pavo · receta pág 90',b:'prot'},
+    ],
+    lunch:[
+      {l:'Hamburguesa sin pan + tortillas*',s:'½kg carne + lechuga + tomate · *2 tortillas maíz-nopal excepción Val · receta pág 84',b:'prot'},
+      {l:'Ensalada de atún',s:'2 latas atún + ½ aguacate + cebolla · sin carbo · receta pág 88',b:'fat'},
+      {l:'Pavo molido con aguacate y espárragos',s:'150g pavo + ½ aguacate + espárragos · receta pág 93',b:'prot'},
+    ],
+    snack:[
+      {l:'Waffles proteicos de harina yuca/plátano',s:'Camote/yuca + proteína en polvo + huevo · receta pág 78',b:'carb'},
+      {l:'Batido de proteína vegetal',s:'Con agua o leche coco + fresas · máx 3/sem',b:'prot'},
+    ],
+    dinner:[
+      {l:'Ceviche de pescado o atún',s:'450g pescado blanco o 2 latas atún + limón + jalapeño · receta pág 76',b:'prot'},
+      {l:'Pizza de pollo',s:'Base pollo procesado + mozzarella + hongos + arúgula · receta pág 95',b:'prot'},
+      {l:'Bistec picado con brócoli y pimentón',s:'200g bistec + brócoli + pimentones · receta pág 94',b:'prot'},
+    ],
+  },
+  totalbody:{
+    breakfast:[
+      {l:'Torta de huevo con espinaca y pavo',s:'3 huevos + espinaca + tomate + pavo · receta pág 90',b:'prot'},
+      {l:'Huevos "Ale"',s:'4 huevos + bacon + tomate + cebolla · receta pág 80',b:'prot'},
+      {l:'Pancake keto + 2 huevos',s:'Harina almendra · receta pág 83',b:'fat'},
+    ],
+    lunch:[
+      {l:'Camote al horno con pollo desmechado 🌽',s:'1 camote (70g) + 80g pollo + mayo aguacate · receta pág 90',b:'carb'},
+      {l:'Burrito Bowl de carne molida 🌽',s:'120g carne + arroz coliflor + tomate + aguacate · receta pág 91',b:'carb'},
+      {l:'Carne molida con papas aplastadas 🌽',s:'300g carne + 3 papines (70g) · receta pág 89',b:'carb'},
+    ],
+    snack:[
+      {l:'Batido de proteína vegetal',s:'Post-entreno · máx 3/sem',b:'prot'},
+      {l:'Proteína animal directa',s:'Pollo, atún, pavo',b:'prot'},
+    ],
+    dinner:[
+      {l:'Salmón al horno + vegetales salteados',s:'150g salmón + brócoli + zanahoria · receta pág 91',b:'fat'},
+      {l:'Burrito Bowl de carne molida',s:'120g carne + coliflor + tomate + jalapeño + aguacate · receta pág 91',b:'prot'},
+      {l:'Ensalada de pollo deshilachado + aguacate',s:'200g pollo + ½ aguacate + cebolla + mayo · receta pág 95',b:'fat'},
+    ],
+  },
+  descanso:{
+    breakfast:[
+      {l:'Ensalada de pollo deshilachado + aguacate',s:'200g pollo cocido + ½ aguacate + cebolla · receta pág 95',b:'fat'},
+      {l:'Huevos fritos con aguacate',s:'2 huevos + ¼ aguacate + tomate · simple',b:'fat'},
+      {l:'Pancake keto + 2 huevos',s:'Harina almendra · receta pág 83',b:'fat'},
+    ],
+    lunch:[
+      {l:'Alitas al AirFryer + ensalada + tortillas*',s:'12 alitas + salsa buffalo sin azúcar · *2 tortillas excepción Val · receta pág 78',b:'prot'},
+      {l:'Fideos low carb con carne molida',s:'80g fideos Miracle Noodle + 120g carne · receta pág 96',b:'prot'},
+      {l:'Ensalada de atún',s:'2 latas atún + ½ aguacate + cebolla + mayo · sin carbo · receta pág 88',b:'fat'},
+    ],
+    snack:[
+      {l:'Batido de proteína vegetal',s:'Como snack en descanso · máx 3/sem',b:'prot'},
+      {l:'Proteína animal directa',s:'Pollo, atún, pavo',b:'prot'},
+    ],
+    dinner:[
+      {l:'Salmón al horno + vegetales salteados',s:'150g salmón + brócoli + zanahoria · receta pág 91',b:'fat'},
+      {l:'Ensalada de pollo deshilachado + aguacate',s:'200g pollo + ½ aguacate + cebolla morada · receta pág 95',b:'fat'},
+      {l:'Pechuga plancha + ensalada verde',s:'200g pechuga + base espinacas + aceite oliva · sencillo y efectivo',b:'prot'},
+    ],
+  },
+};
+
+const WMEAL_LABELS = {
+  breakfast:{i:'☀️',t:'Desayuno',h:'7:30 AM',bg:'#FEF5E7'},
+  lunch:{i:'🌿',t:'Comida',h:'2:00 PM',bg:'#FCE8EC'},
+  snack:{i:'🍎',t:'Snack / Colación',h:'10:30 AM o post-entreno',bg:'#E8F7F1'},
+  dinner:{i:'🌙',t:'Cena',h:'7:00 PM',bg:'#F0EBFF'},
+};
+
+// Rutinas de entrenamiento completas del PDF
+const WDATA = {
+  gluteos:{color:'#E8617A',bg:'#FCE8EC',warm:'Calentamiento 5 min · Estiramiento dinámico',ex:[
+    {n:'Hip Thrust',s:'4x10 + pulsitos',d:'Pç: 30-40lbs · Int: 80-100lbs · Av: 140lbs+'},
+    {n:'Squat de glúteos pesado',s:'4x10',d:'Pç: 25lbs · Int: 40-65lbs · Av: 80-90lbs'},
+    {n:'Squat explosivo con banda',s:'4x12',d:'Pç: 10lbs · Int: 30lbs · Av: 50-65lbs'},
+    {n:'Tijeras hacia atrás',s:'4x10 c/pierna',d:'Empezar sin peso, técnica primero · Int: 15-20lbs c/mano'},
+    {n:'Peso muerto',s:'4x10',d:'Pç: 20lbs · Int: 30-40lbs · Av: 50-60lbs'},
+    {n:'Femoral acostada (máquina gym)',s:'4x10',d:'Complemento'},
+    {n:'Leg extension (máquina gym)',s:'4x10',d:'Complemento'},
+  ],extra:'Estiramiento obligatorio post-entreno 10 min · Repite estiramientos al día siguiente 2x'},
+  superior:{color:'#8B5CF6',bg:'#F0EBFF',warm:'Calentamiento articular 5 min',ex:[
+    {n:'Press de hombros con mancuernas',s:'4x12',d:'Pç: 5-8lbs · Int: 10-15lbs · Av: 15-20lbs'},
+    {n:'Remo con mancuernas',s:'4x12',d:'Pç: 8lbs · Int: 12-15lbs'},
+    {n:'Curl de bíceps',s:'3x12',d:'Pç: 5-8lbs · Int: 10-12lbs'},
+    {n:'Extensión de tríceps',s:'3x12',d:'Pç: 5lbs · Int: 8-10lbs'},
+    {n:'Elevaciones laterales',s:'3x15',d:'Pç: 3-5lbs · Int: 8lbs'},
+    {n:'Plancha abdominal',s:'3x45 seg',d:'Con mancuerna encima si puedes'},
+    {n:'Crunch con peso',s:'3x15',d:'Pç: 5-6lbs · Int: 8-10lbs'},
+  ],extra:''},
+  cardio:{color:'#F5A623',bg:'#FEF5E7',warm:'Caminata 3 min para calentar',ex:[
+    {n:'HIIT 15-25 min',s:'Continuo',d:'Burpees · Jumping jacks · Saltar soga · Subir escaleras · Trotar'},
+    {n:'Caminadora o bicicleta (gym)',s:'25 min',d:'Alternativa a HIIT en casa'},
+    {n:'Indoor cycling (FitPass)',s:'45-60 min',d:'🚲 Favorito · Excelente cardio bajo impacto'},
+    {n:'Pilates (FitPass)',s:'45-60 min',d:'🧘‍♀️ Ideal para lipedema · Fortalece sin impacto'},
+  ],extra:'Come antes si entrenas de mañana: ½ fruta o 1 huevo · Post-entreno: batido proteína o comida completa'},
+  gluteos2:{color:'#E8617A',bg:'#FCE8EC',warm:'Calentamiento 5 min',ex:[
+    {n:'Búlgaras (domina técnica sin peso primero)',s:'4x10 c/pierna',d:'Int: 15-20lbs c/mano · Av: 25lbs c/mano'},
+    {n:'Hip Thrust',s:'4x12 + pulsitos',d:'Int: 80-100lbs'},
+    {n:'Squat con banda',s:'4x15',d:'Pç: 15lbs · Int: 20-25lbs · Av: 30lbs'},
+    {n:'Tijeras caminando',s:'3x10 c/pierna',d:'Int: 15-20lbs c/mano'},
+    {n:'Aducción (máquina gym)',s:'4x10 + explosivas',d:'Postura inclinada = más peso · Recta = mitad'},
+  ],extra:'Estiramiento obligatorio post-entreno'},
+  abs:{color:'#4CAF8C',bg:'#E8F7F1',warm:'Respiración profunda 2 min',ex:[
+    {n:'Plancha frontal con mancuerna',s:'3x45 seg',d:'Pç: 5-6lbs · Int: 8-10lbs · Av: 12-15lbs'},
+    {n:'Crunch con peso',s:'3x15',d:'Pç: 5lbs · Int: 8-10lbs'},
+    {n:'Russian twist con mancuerna',s:'3x20',d:'Pç: 5lbs · Int: 8lbs'},
+    {n:'Elevación de piernas',s:'3x12',d:'Lento y controlado · sin momentum'},
+    {n:'Plancha lateral',s:'3x30 seg c/lado',d:'Opcional mancuerna en cadera'},
+  ],extra:'Puedes hacer abs en ayunas si los haces APENAS te levantas'},
+  totalbody:{color:'#F5A623',bg:'#FEF5E7',warm:'Calentamiento completo 5 min',ex:[
+    {n:'Squat + press de hombros',s:'4x12',d:'Movimiento combinado · Pç: 8lbs'},
+    {n:'Peso muerto + remo inclinado',s:'4x10',d:'Movimiento combinado'},
+    {n:'Estocadas + curl de bíceps',s:'3x10 c/pierna',d:'Movimiento combinado'},
+    {n:'Burpees modificados',s:'3x10',d:'A tu ritmo, con buena forma'},
+    {n:'Leg extension (máquina gym)',s:'4x10',d:'Complemento'},
+    {n:'Aducción (máquina gym)',s:'4x10 + explosivas',d:'Complemento'},
+  ],extra:''},
+  descanso:{color:'#6B7280',bg:'#F3F4F6',warm:'',ex:[
+    {n:'Estiramientos suaves de piernas y caderas',s:'10-15 min',d:'Enfócate en los músculos que trabajaste'},
+    {n:'Caminata en la naturaleza',s:'20-30 min opcional',d:'🌱 Pisa tierra · Restablece el sistema nervioso'},
+  ],extra:'Hoy tu cuerpo se reconstruye 💜 · Duerme bien · Hidrátate · No fuerces'},
+};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let S = {
+  day:1, startDate:null,
+  checks:{}, water:{}, supls:{},
+  foodLog:{},     // "1":[{name,meal,kcal,prot,carb,fat}]
+  pickedMeals:{}, // "1":{breakfast:"idx", lunch:"idx", ...}
+  notes:{},
+  weights:{},     // "w_1":72.5
+  sbUrl:'', sbKey:'',
+};
+
+function loadS(){
+  const d=localStorage.getItem('reto30_fin');
+  if(d)try{S={...S,...JSON.parse(d)};}catch(e){}
+}
+function saveS(){localStorage.setItem('reto30_fin',JSON.stringify(S));}
+
+function calcDay(){
+  if(!S.startDate)return;
+  const s=new Date(S.startDate);s.setHours(0,0,0,0);
+  const t=new Date();t.setHours(0,0,0,0);
+  const d=Math.floor((t-s)/864e5)+1;
+  S.day=Math.min(Math.max(d,1),30);
+}
+
+function getW(d){return WDAYS[(d-1)%7];}
+
+function getDN(d){
+  if(!S.startDate)return`Día ${d}`;
+  const s=new Date(S.startDate);s.setHours(0,0,0,0);
+  const dt=new Date(s);dt.setDate(dt.getDate()+(d-1));
+  const ns=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  return`Día ${d} · ${ns[dt.getDay()]}`;
+}
+
+function isFri(d){
+  if(!S.startDate)return false;
+  const s=new Date(S.startDate);s.setHours(0,0,0,0);
+  const dt=new Date(s);dt.setDate(dt.getDate()+(d-1));
+  return dt.getDay()===5;
+}
+
+// ═══════════════════════════════════════════
+// RENDER MAIN
+// ═══════════════════════════════════════════
+function renderAll(){
+  const d=S.day, w=getW(d), dn=getDN(d);
+
+  // Hero
+  document.getElementById('hDay').textContent=d;
+  document.getElementById('hWork').textContent=`${w.e} ${w.l}`;
+  const cb=document.getElementById('hCarb');
+  cb.className=w.carbs?'cbadge':'ncbadge';
+  cb.textContent=w.carbs?'🌽 Con carbos hoy':'🚫 Sin carbo hoy';
+  const circ=2*Math.PI*58;
+  document.getElementById('ringF').style.strokeDashoffset=circ*(1-d/30);
+
+  // Labels
+  document.getElementById('dLbl').textContent=dn;
+  document.getElementById('cDayLbl').textContent=`${dn} · ${w.l}${w.carbs?' 🌽':''}`;
+  document.getElementById('eDayLbl').textContent=`${dn} · ${w.l}`;
+  document.getElementById('rDayLbl').textContent=dn+(isFri(d)?' · ⚖️ Día de pesaje':'');
+
+  document.getElementById('prev').disabled=d<=1;
+  document.getElementById('next').disabled=d>=30;
+
+  renderCkl(d);renderWater(d);renderSupls(d);updateProg(d);
+  renderMealCards(d,w);
+  renderWorkout(w);
+  renderFoodLog(d);updateKcal(d);
+  document.getElementById('dnotes').value=S.notes[String(d)]||'';
+  document.getElementById('wSecFri').style.display=isFri(d)?'block':'none';
+  if(isFri(d))renderWInput(d);
+}
+
+// ── CHECKLIST ──
+function renderCkl(d){
+  const k=String(d),ch=S.checks[k]||{};
+  const c=document.getElementById('ckl');c.innerHTML='';
+  CKS.forEach(item=>{
+    const div=document.createElement('div');
+    div.className=`cki${ch[item.id]?' on':''}`;
+    div.innerHTML=`<div class="ckbox"><span class="ckm">✓</span></div><span style="font-size:15px">${item.e}</span><span class="cklbl">${item.l}</span>`;
+    div.onclick=()=>togCk(d,item.id);
+    c.appendChild(div);
+  });
+}
+function togCk(d,id){
+  const k=String(d);if(!S.checks[k])S.checks[k]={};
+  S.checks[k][id]=!S.checks[k][id];
+  renderCkl(d);updateProg(d);saveS();
+}
+
+// ── WATER ──
+function renderWater(d){
+  const k=String(d),n=S.water[k]||0;
+  const c=document.getElementById('wcs');c.innerHTML='';
+  for(let i=1;i<=8;i++){
+    const s=document.createElement('span');
+    s.className=`wc${i<=n?' on':''}`;s.textContent='💧';
+    s.onclick=()=>{S.water[k]=(S.water[k]||0)===i?i-1:i;renderWater(d);saveS();};
+    c.appendChild(s);
+  }
+}
+
+// ── SUPLS ──
+function renderSupls(d){
+  const k=String(d),dn=S.supls[k]||{};
+  const c=document.getElementById('supls');c.innerHTML='';
+  SUPLS.forEach(s=>{
+    const btn=document.createElement('button');
+    btn.className=`pill${dn[s.id]?' on':''}`;
+    btn.innerHTML=`${s.e} ${s.l} <span style="opacity:.6;font-size:9px">${s.t}</span>`;
+    btn.onclick=()=>{const k2=String(d);if(!S.supls[k2])S.supls[k2]={};S.supls[k2][s.id]=!S.supls[k2][s.id];renderSupls(d);saveS();};
+    c.appendChild(btn);
+  });
+}
+
+// ── PROGRESS ──
+function updateProg(d){
+  const k=String(d),ch=S.checks[k]||{};
+  const done=CKS.filter(i=>ch[i.id]).length,total=CKS.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('plbl').textContent=`${done} de ${total} hábitos`;
+  document.getElementById('ppct').textContent=`${pct}%`;
+  document.getElementById('pbar').style.width=`${pct}%`;
+}
+
+// ── MEAL CARDS with option picker ──
+function renderMealCards(d,w){
+  const c=document.getElementById('mealCards');c.innerHTML='';
+  const menu=MENU[w.t]||MENU.descanso;
+  const pk=S.pickedMeals[String(d)]||{};
+  const order=['breakfast','snack','lunch','dinner'];
+  order.forEach(mkey=>{
+    const ml=WMEAL_LABELS[mkey];
+    const opts=menu[mkey]||[];
+    const card=document.createElement('div');
+    card.className=`mcard${opts.length>0?' open':''}`;
+    card.setAttribute('data-mk',mkey);
+    card.innerHTML=`
+      <div class="mhdr" onclick="this.parentElement.classList.toggle('open')">
+        <div class="mico" style="background:${ml.bg}">${ml.i}</div>
+        <div><div class="mt">${ml.t}</div><div class="mst">${ml.h}</div></div>
+        <div class="mchev">▼</div>
+      </div>
+      <div class="mbody">
+        <div class="meal-opts">
+          ${opts.map((o,i)=>`
+            <div class="meal-opt${pk[mkey]===String(i)?' picked':''}" onclick="pickMeal(${d},'${mkey}',${i})">
+              <div class="mol">${o.l}</div>
+              <div class="mos">${o.s}</div>
+              <span class="mob ${o.b==='carb'?'badge-carb':o.b==='prot'?'badge-prot':'badge-fat'}">${o.b==='carb'?'🌽 Carbo':o.b==='prot'?'💪 Proteína':'🥑 Grasa'}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    c.appendChild(card);
+  });
+}
+
+function pickMeal(d,mkey,i){
+  const k=String(d);
+  if(!S.pickedMeals[k])S.pickedMeals[k]={};
+  // toggle: click again to unselect
+  if(S.pickedMeals[k][mkey]===String(i)){
+    delete S.pickedMeals[k][mkey];
+  } else {
+    S.pickedMeals[k][mkey]=String(i);
+  }
+  saveS();
+  // re-render only the card
+  const w=getW(d);
+  renderMealCards(d,w);
+  showToast('✅ Comida marcada');
+}
+
+// ── WORKOUT ──
+function renderWorkout(w){
+  const det=WDATA[w.t];
+  const c=document.getElementById('workoutCards');c.innerHTML='';
+  const card=document.createElement('div');
+  card.className='wcard open';
+  card.innerHTML=`
+    <div class="wh" onclick="this.parentElement.classList.toggle('open')">
+      <div class="wi" style="background:${det.bg}">${w.e}</div>
+      <div><div class="wt">${w.l}</div><div class="ws">${det.ex.length} ejercicios${w.t==='descanso'?' · Descansa 💜':' · Dale todo 🔥'}</div></div>
+      <div class="wchev">▼</div>
+    </div>
+    <div class="wb">
+      ${det.warm?`<div style="background:var(--gl);border-radius:7px;padding:7px 10px;margin:8px 0;font-size:11px;font-weight:700;color:#8B6914">⚡ ${det.warm}</div>`:''}
+      <ul class="exl">
+        ${det.ex.map(e=>`<li><div class="edot"></div><div style="flex:1"><div style="font-weight:600;font-size:12px">${e.n}</div><div style="font-size:10px;color:var(--md);margin-top:1px">${e.d}</div></div><div class="sbdg">${e.s}</div></li>`).join('')}
+      </ul>
+      ${det.extra?`<div style="background:var(--ml);border-radius:7px;padding:8px 10px;margin-top:9px;font-size:11px;color:#2D7A5F;font-weight:500">💚 ${det.extra}</div>`:''}
+    </div>`;
+  c.appendChild(card);
+}
+
+// ── FOOD LOG ──
+function renderFoodLog(d){
+  const k=String(d),log=S.foodLog[k]||[];
+  const c=document.getElementById('flog');
+  const empty=document.getElementById('fempty');
+  c.innerHTML='';
+  if(!log.length){empty.style.display='block';return;}
+  empty.style.display='none';
+  const mn={desayuno:'🌅 Desayuno',colacion:'🍎 Colación',comida:'🌿 Comida',cena:'🌙 Cena',extra:'⭐ Extra'};
+  log.forEach((f,i)=>{
+    const div=document.createElement('div');div.className='fle';
+    div.innerHTML=`
+      <div class="flr">
+        <div style="flex:1"><div class="fln">${f.name}</div>
+          <div class="flm">${mn[f.meal]||f.meal}
+            ${f.prot?`<span style="background:#FEE2E2;color:#DC2626;border-radius:4px;padding:1px 5px;font-size:9px;font-weight:700;margin-left:3px">${f.prot}g P</span>`:''}
+            ${f.carb?`<span style="background:var(--gl);color:#B45309;border-radius:4px;padding:1px 5px;font-size:9px;font-weight:700;margin-left:2px">${f.carb}g C</span>`:''}
+            ${f.fat?`<span style="background:var(--ml);color:#166534;border-radius:4px;padding:1px 5px;font-size:9px;font-weight:700;margin-left:2px">${f.fat}g G</span>`:''}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px">
+          <div class="flk">${f.kcal} kcal</div>
+          <button class="fldel" onclick="delFood(${d},${i})">✕</button>
+        </div>
+      </div>`;
+    c.appendChild(div);
+  });
+}
+
+function updateKcal(d){
+  const log=S.foodLog[String(d)]||[];
+  const tk=log.reduce((a,f)=>a+(+f.kcal||0),0);
+  const tp=log.reduce((a,f)=>a+(+f.prot||0),0);
+  const tc=log.reduce((a,f)=>a+(+f.carb||0),0);
+  const tf=log.reduce((a,f)=>a+(+f.fat||0),0);
+  document.getElementById('tkc').textContent=tk;
+  document.getElementById('tp').textContent=tp+'g';
+  document.getElementById('tc').textContent=tc+'g';
+  document.getElementById('tf').textContent=tf+'g';
+}
+
+function addFood(){
+  const name=document.getElementById('fn').value.trim();
+  const kcal=document.getElementById('fk').value;
+  if(!name||!kcal){showToast('⚠️ Nombre y kcal son obligatorios');return;}
+  const meal=document.getElementById('fm').value;
+  const prot=+document.getElementById('fp').value||0;
+  const carb=+document.getElementById('fca').value||0;
+  const fat=+document.getElementById('ffa').value||0;
+  const k=String(S.day);
+  if(!S.foodLog[k])S.foodLog[k]=[];
+  S.foodLog[k].push({name,meal,kcal:+kcal,prot,carb,fat});
+  ['fn','fk','fp','fca','ffa'].forEach(id=>document.getElementById(id).value='');
+  renderFoodLog(S.day);updateKcal(S.day);saveS();
+  showToast('✅ Plato agregado');
+}
+
+function delFood(d,i){
+  S.foodLog[String(d)].splice(i,1);
+  renderFoodLog(d);updateKcal(d);saveS();
+}
+
+// ── WEIGHT ──
+function renderWInput(d){
+  const k=`w_${d}`,w=S.weights[k];
+  const wd=document.getElementById('wdisp'),wc=document.getElementById('wchng');
+  if(w){
+    wd.style.display='block';wd.textContent=`${w} kg`;
+    document.getElementById('wi').value=w;
+    const prev=getPrevW(d);
+    if(prev){
+      const diff=(w-prev).toFixed(1);
+      wc.textContent=diff<0?`▼ ${Math.abs(diff)}kg desde último viernes 🎉`:diff>0?`▲ ${diff}kg desde último viernes`:`= Sin cambio`;
+      wc.style.color=diff<0?'var(--mint)':diff>0?'var(--coral)':'var(--md)';
+    }
+  }
+}
+function getPrevW(d){for(let i=d-1;i>=1;i--){if(S.weights[`w_${i}`])return S.weights[`w_${i}`];}return null;}
+function saveW(){
+  const v=parseFloat(document.getElementById('wi').value);
+  if(isNaN(v)||v<20||v>300){showToast('⚠️ Peso inválido');return;}
+  S.weights[`w_${S.day}`]=v;
+  saveS();renderWInput(S.day);
+  showToast('⚖️ Peso guardado');
+}
+
+// ── STATS ──
+function renderStats(){
+  document.getElementById('sd').textContent=S.day;
+  let done=0,streak=0,tmp=0,ks=0,kd=0;
+  for(let d=1;d<S.day;d++){
+    const k=String(d),ch=S.checks[k]||{};
+    const pct=CKS.filter(i=>ch[i.id]).length/CKS.length;
+    if(pct>=0.8){done++;tmp++;streak=Math.max(streak,tmp);}else tmp=0;
+    const log=S.foodLog[k]||[];
+    const dk=log.reduce((a,f)=>a+(+f.kcal||0),0);
+    if(dk>0){ks+=dk;kd++;}
+  }
+  const adh=S.day>1?Math.round(done/(S.day-1)*100):0;
+  document.getElementById('ss').textContent=streak;
+  document.getElementById('sc2').textContent=done;
+  document.getElementById('sa').textContent=adh+'%';
+  document.getElementById('sk').textContent=kd>0?Math.round(ks/kd)+' kcal':'—';
+  renderCal();renderWEvo();
+}
+
+function renderCal(){
+  const g=document.getElementById('calG');g.innerHTML='';
+  for(let d=1;d<=30;d++){
+    const k=String(d),ch=S.checks[k]||{};
+    const pct=CKS.filter(i=>ch[i.id]).length/CKS.length;
+    const cell=document.createElement('div');
+    let cls='cd';
+    if(d===S.day)cls+=' today';
+    else if(d>S.day)cls+=' future';
+    else if(pct>=0.8)cls+=' done';
+    else if(pct>0)cls+=' partial';
+    cell.className=cls;cell.textContent=d;
+    cell.title=`Día ${d}: ${Math.round(pct*100)}%`;
+    if(d<=S.day)cell.onclick=()=>{S.day=d;renderAll();renderStats();};
+    g.appendChild(cell);
+  }
+}
+
+function renderWEvo(){
+  const c=document.getElementById('wEvo');
+  const ents=Object.entries(S.weights).filter(([k])=>k.startsWith('w_'))
+    .map(([k,v])=>({d:+k.replace('w_',''),w:v})).sort((a,b)=>a.d-b.d);
+  if(!ents.length){c.innerHTML='<div style="text-align:center;color:var(--md);font-size:12px;padding:12px">Sin pesajes aún · Pesaje cada viernes ⚖️</div>';return;}
+  const first=ents[0].w,last=ents[ents.length-1].w,diff=(last-first).toFixed(1);
+  c.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--br)">
+      <div style="text-align:center"><div style="font-size:10px;color:var(--md)">Inicio</div><div style="font-family:'Nunito',sans-serif;font-size:22px;font-weight:900">${first}kg</div></div>
+      <div style="text-align:center"><div style="font-size:22px">${diff<0?'🎉':'📊'}</div><div style="font-size:12px;font-weight:700;color:${diff<0?'var(--mint)':diff>0?'var(--coral)':'var(--md)'}">${diff<0?'−':'+'}${Math.abs(diff)}kg</div></div>
+      <div style="text-align:center"><div style="font-size:10px;color:var(--md)">Ahora</div><div style="font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--coral)">${last}kg</div></div>
+    </div>
+    ${ents.map(e=>`<div class="wle"><span>${getDN(e.d)}</span><strong style="color:var(--coral)">${e.w} kg</strong></div>`).join('')}`;
+}
+
+// ── ACTIONS ──
+function go(delta){
+  const nd=S.day+delta;
+  if(nd<1||nd>30)return;
+  S.day=nd;renderAll();renderStats();
+}
+
+function saveDay(){
+  S.notes[String(S.day)]=document.getElementById('dnotes').value;
+  saveS();renderCal();renderStats();
+  if(S.sbUrl&&S.sbKey)syncDay(S.day);
+  showToast('✨ Día guardado');
+}
+
+function saveReg(){
+  saveS();
+  if(S.sbUrl&&S.sbKey)syncDay(S.day);
+  showToast('💾 Registro nutricional guardado');
+}
+
+async function syncDay(d){
+  const k=String(d),log=S.foodLog[k]||[];
+  const ch=S.checks[k]||{};
+  const pct=CKS.filter(i=>ch[i.id]).length/CKS.length;
+  const payload={
+    day:d, checks:S.checks[k]||{}, water:S.water[k]||0,
+    supls:S.supls[k]||{}, food_log:log,
+    picked_meals:S.pickedMeals[k]||{},
+    notes:S.notes[k]||'',
+    weight:S.weights[`w_${d}`]||null,
+    total_kcal:log.reduce((a,f)=>a+(+f.kcal||0),0),
+    status:pct>=0.8?'complete':pct>0?'partial':'empty',
+    updated_at:new Date().toISOString()
+  };
+  try{
+    const r=await fetch(`${S.sbUrl}/rest/v1/reto30?day=eq.${d}`,{
+      method:'POST',
+      headers:{'apikey':S.sbKey,'Authorization':`Bearer ${S.sbKey}`,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
+      body:JSON.stringify(payload)
+    });
+    if(r.ok)showToast('☁️ Sincronizado en Supabase');
+    else showToast('⚠️ Error Supabase');
+  }catch(e){showToast('⚠️ Sin conexión a Supabase');}
+}
+
+function setSD(v){
+  S.startDate=v;
+  document.getElementById('sdDisp').textContent=new Date(v).toLocaleDateString('es-MX',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  calcDay();saveS();renderAll();showToast('📅 Fecha guardada');
+}
+
+async function saveSB(){
+  S.sbUrl=document.getElementById('sbU').value.trim();
+  S.sbKey=document.getElementById('sbK').value.trim();
+  saveS();
+  const st=document.getElementById('sbSt');
+  st.textContent='Probando...';
+  try{
+    const r=await fetch(`${S.sbUrl}/rest/v1/reto30?limit=1`,{headers:{'apikey':S.sbKey,'Authorization':`Bearer ${S.sbKey}`}});
+    if(r.ok){st.textContent='✅ Conexión exitosa. Todo se guardará en Supabase.';st.style.color='var(--mint)';}
+    else{st.textContent='❌ Error — verifica URL y key';st.style.color='var(--coral)';}
+  }catch(e){st.textContent='❌ No se pudo conectar';st.style.color='var(--coral)';}
+}
+
+function loadCfg(){
+  if(S.startDate){document.getElementById('sdi').value=S.startDate;document.getElementById('sdDisp').textContent=new Date(S.startDate).toLocaleDateString('es-MX',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+  if(S.sbUrl)document.getElementById('sbU').value=S.sbUrl;
+  if(S.sbKey)document.getElementById('sbK').value=S.sbKey;
+}
+
+function resetAll(){
+  if(!confirm('¿Borrar TODO el progreso?'))return;
+  S={day:1,startDate:S.startDate,checks:{},water:{},supls:{},foodLog:{},pickedMeals:{},notes:{},weights:{},sbUrl:S.sbUrl,sbKey:S.sbKey};
+  saveS();renderAll();renderStats();showToast('🔄 Reiniciado');
+}
+
+// ── JUICE TABS ──
+function jswitch(id,el){
+  document.querySelectorAll('.jc').forEach(j=>j.classList.remove('on'));
+  document.querySelectorAll('.jtab').forEach(j=>j.classList.remove('on'));
+  document.getElementById('j-'+id).classList.add('on');
+  el.classList.add('on');
+}
+
+// ── PAGE NAV ──
+function SP(name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  const nb=document.getElementById('n-'+name);
+  if(nb)nb.classList.add('on');
+  if(name==='stats'){renderCal();renderStats();}
+  if(name==='reg'){renderFoodLog(S.day);updateKcal(S.day);}
+  window.scrollTo(0,0);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2400);
+}
+
+// ── INIT ──
+loadS();calcDay();renderAll();renderStats();loadCfg();
+</script>
+</body>
+</html>
